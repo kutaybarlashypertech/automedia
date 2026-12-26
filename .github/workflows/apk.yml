@@ -10,21 +10,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: ZIP Paketi Ac
         run: unzip -o AutoMediaPro_Arac_Kokpit_v6.zip
-      - name: Android Auto Tam Ekran Car SDK Ekle
+      - name: Car SDK Indir
         run: |
           mkdir -p app/libs
-          curl -fL "https://raw.githubusercontent.com/AndreyPavlenko/Fermata/master/depends/aauto/lib/car.jar" -o app/libs/car.jar || (git clone --depth 1 https://github.com/AndreyPavlenko/Fermata.git /tmp/f && find /tmp/f -name "*car*.jar" -o -name "*aauto*.aar" | head -n 1 | xargs -I{} cp {} app/libs/)
+          wget -q -O app/libs/car.jar "https://raw.githubusercontent.com/AndreyPavlenko/Fermata/master/depends/aauto/lib/car.jar" || true
+          if [ ! -s app/libs/car.jar ]; then
+            rm -f app/libs/car.jar
+            git clone --depth 1 https://github.com/AndreyPavlenko/Fermata.git /tmp/f
+            cp $(find /tmp/f -name "*car*.jar" | head -n 1) app/libs/car.jar
+          fi
       - uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: temurin
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: 8.7
       - name: APK Derle
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: AutoMediaPro-Arac-v6-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-concurrency: 
