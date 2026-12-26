@@ -8,11 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: ZIP Paketi Ac
-        run: |
-          unzip -o AutoMediaPro_Arac_Kokpit_v6.zip
-          sed -i 's/mavenCentral()/mavenCentral()\n        maven { url "https:\/\/jitpack.io" }/g' settings.gradle
-          sed -i 's/dependencies {/dependencies {\n    implementation "com.github.martoreto:aauto-sdk:v3.2"/g' app/build.gradle
+      - name: ZIP Ac
+        run: unzip -o AutoMediaPro_Hazir_v7.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,9 +18,8 @@ jobs:
         with:
           gradle-version: 8.7
       - name: APK Derle
-        run: gradle assembleDebug --no-daemon
+        run: bash build_car_apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoMediaPro-Arac-v6-APK
+          name: AutoMediaPro-Final-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-concurrency: 
