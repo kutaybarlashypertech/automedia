@@ -9,16 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ZIP Paketi Ac
-        run: unzip -o AutoMediaPro_Arac_Kokpit_v6.zip
-      - name: Car SDK Indir
         run: |
-          mkdir -p app/libs
-          wget -q -O app/libs/car.jar "https://raw.githubusercontent.com/AndreyPavlenko/Fermata/master/depends/aauto/lib/car.jar" || true
-          if [ ! -s app/libs/car.jar ]; then
-            rm -f app/libs/car.jar
-            git clone --depth 1 https://github.com/AndreyPavlenko/Fermata.git /tmp/f
-            cp $(find /tmp/f -name "*car*.jar" | head -n 1) app/libs/car.jar
-          fi
+          unzip -o AutoMediaPro_Arac_Kokpit_v6.zip
+          sed -i 's/mavenCentral()/mavenCentral()\n        maven { url "https:\/\/jitpack.io" }/g' settings.gradle
+          sed -i 's/dependencies {/dependencies {\n    implementation "com.github.martoreto:aauto-sdk:v3.2"/g' app/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -32,3 +26,4 @@ jobs:
         with:
           name: AutoMediaPro-Arac-v6-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+concurrency: 
