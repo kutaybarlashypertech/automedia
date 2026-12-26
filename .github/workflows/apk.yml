@@ -9,7 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ZIP Paketi Ac
-        run: unzip -o AutoMediaPro_Mobil_Bulut_v3.zip
+        run: unzip -o AutoMediaPro_Arac_Kokpit_v6.zip
+      - name: Android Auto Tam Ekran Car SDK Ekle
+        run: |
+          mkdir -p app/libs
+          curl -fL "https://raw.githubusercontent.com/AndreyPavlenko/Fermata/master/depends/aauto/lib/car.jar" -o app/libs/car.jar || (git clone --depth 1 https://github.com/AndreyPavlenko/Fermata.git /tmp/f && find /tmp/f -name "*car*.jar" -o -name "*aauto*.aar" | head -n 1 | xargs -I{} cp {} app/libs/)
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -21,5 +25,6 @@ jobs:
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoMediaPro-Kurulum-APK
+          name: AutoMediaPro-Arac-v6-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+concurrency: 
